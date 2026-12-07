@@ -28,6 +28,9 @@ Select *
 FROM total_paid
 LIMIT 10;
 
+
+
+
     
 -- - Step 3: Create a CTE and the Customer Summary Report
 
