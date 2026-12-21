@@ -15,7 +15,8 @@ CREATE OR REPLACE VIEW customer_rental_summary AS
 create temporary table customer_payment_summary as
 select crs.customer_id, sum(p.amount) total_paid
 from customer_rental_summary crs
-left join payment p on crs.customer_id = p.customer_id
+left join rental r on crs.customer_id = r.customer_id
+left join payment p on r.rental_id = p.rental_id
 group by crs.customer_id;
 
 with customer_summary as (
@@ -24,4 +25,4 @@ with customer_summary as (
     join customer_payment_summary cps on crs.customer_id = cps.customer_id
 )
 select customer_name, email, rental_count, total_paid, round(total_paid / rental_count, 2) average_payment_per_rental
-from customer_summary;
+from customer_summary;\
